@@ -38,6 +38,8 @@ jobs:
   test:
     permissions:
       contents: read
+    env:
+      HF_HUB_TEST_TOKEN: ${{ secrets.HF_HUB_TEST_TOKEN }}
     needs: check_code_quality
     strategy:
       matrix:

@@ -46,7 +46,10 @@ from .utils import (
 )
 
 
-pytestmark = pytest.mark.integration
+pytestmark = [
+    pytest.mark.integration,
+    pytest.mark.skipif(not CI_HUB_USER_TOKEN, reason="HF_HUB_TEST_TOKEN is not configured"),
+]
 
 
 @for_all_test_methods(xfail_if_500_502_http_error)
