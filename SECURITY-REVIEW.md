@@ -17,12 +17,21 @@ Git history. The token owner must revoke or rotate it, then the alert can be
 resolved as revoked. History cleanup should be coordinated with the upstream
 repository owner because this repository is a fork.
 
+## Finding: verified FTP credentials in Git history
+
+The repository's TruffleHog workflow found two verified FTP credential results
+at lines 1-2 of the historical file `datasets/url_checksums/so2sat.txt`. That
+file is no longer present at the current default-branch tip, but the findings
+remain reachable in Git history. The affected FTP account owners must revoke or
+rotate those credentials. Removing them from this fork's history would require
+coordinating a history rewrite with the upstream repository owner.
+
 ## Review scope
 
 - Public repository source, configuration, workflows, branches, and GitHub
   security-alert metadata.
-- One open secret-scanning alert was found. No code-scanning analysis was
-  available.
+- One open GitHub secret-scanning alert and two verified historical FTP
+  findings were found. No code-scanning analysis was available.
 - The default branch was unprotected at the time of review. The repository
   exposes only the owner as a collaborator; whether branch protection should
   be enabled depends on the intended fork workflow.
