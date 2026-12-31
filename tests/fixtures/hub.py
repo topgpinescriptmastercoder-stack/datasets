@@ -19,7 +19,7 @@ from huggingface_hub.utils._headers import _http_user_agent
 
 CI_HUB_USER = "__DUMMY_DATASETS_USER__"
 CI_HUB_USER_FULL_NAME = "Dummy User"
-CI_HUB_USER_TOKEN = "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"
+CI_HUB_USER_TOKEN = os.environ.get("HF_HUB_TEST_TOKEN")
 
 CI_HUB_ENDPOINT = "https://hub-ci.huggingface.co"
 CI_HUB_DATASETS_URL = CI_HUB_ENDPOINT + "/datasets/{repo_id}/resolve/{revision}/{path}"
@@ -40,6 +40,8 @@ def ci_hub_config(monkeypatch):
 
 @pytest.fixture
 def set_ci_hub_access_token(ci_hub_config, monkeypatch):
+    if not CI_HUB_USER_TOKEN:
+        pytest.skip("HF_HUB_TEST_TOKEN is not configured")
     # Enable implicit token
     monkeypatch.setattr("huggingface_hub.constants.HF_HUB_DISABLE_IMPLICIT_TOKEN", False)
     old_environ = dict(os.environ)
@@ -72,6 +74,8 @@ def hf_api():
 
 @pytest.fixture(scope="session")
 def hf_token():
+    if not CI_HUB_USER_TOKEN:
+        pytest.skip("HF_HUB_TEST_TOKEN is not configured")
     yield CI_HUB_USER_TOKEN
 
 
@@ -95,6 +99,8 @@ def cleanup_bucket(hf_api: HfApi):
 def temporary_repo(cleanup_repo):
     @contextmanager
     def _temporary_repo(repo_id: Optional[str] = None):
+        if not CI_HUB_USER_TOKEN:
+            pytest.skip("HF_HUB_TEST_TOKEN is not configured")
         repo_id = repo_id or f"{CI_HUB_USER}/test-dataset-{uuid.uuid4().hex[:6]}-{int(time.time() * 10e3)}"
         try:
             yield repo_id
@@ -111,6 +117,8 @@ def temporary_repo(cleanup_repo):
 def temporary_bucket(cleanup_bucket):
     @contextmanager
     def _temporary_bucket(bucket_id: Optional[str] = None):
+        if not CI_HUB_USER_TOKEN:
+            pytest.skip("HF_HUB_TEST_TOKEN is not configured")
         bucket_id = bucket_id or f"{CI_HUB_USER}/test-bucket-{uuid.uuid4().hex[:6]}-{int(time.time() * 10e3)}"
         try:
             yield bucket_id

@@ -85,6 +85,8 @@ jobs:
       - name: Print dependencies
         run: uv pip list
       - name: Test with pytest
+        env:
+          HF_HUB_TEST_TOKEN: ${{ (matrix.test == 'integration' && github.event_name == 'push') && secrets.HF_HUB_TEST_TOKEN || '' }}
         run: |
           python -m pytest -rfExX -m ${{ matrix.test }} -n 2 --dist loadfile -sv ./tests/
 
