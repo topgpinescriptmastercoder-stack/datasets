@@ -2,10 +2,12 @@
 
 ## Finding: exposed Hugging Face CI access token
 
-GitHub Secret Scanning reported a publicly leaked Hugging Face user access token
-in `tests/fixtures/hub.py` (first detected at line 22 in commit
-`3d6cd158d2e3bb9030fea7c5a9580b9d34d721ac`). The token value is intentionally
-omitted from this report. GitHub reports its validity as unknown.
+GitHub alert metadata first detected the Hugging Face token at
+`tests/fixtures/hub.py` line 14 in commit
+`3d6cd158d2e3bb9030fea7c5a9580b9d34d721ac`. The current `main` assignment is at
+or near line 22 before this PR merges. The token value is intentionally omitted
+from this report. GitHub reports validity as unknown. This merge does not revoke
+the credential or erase it from Git history.
 
 The source now reads the integration-test credential from the
 `HF_HUB_TEST_TOKEN` environment variable. Hub integration tests that require
